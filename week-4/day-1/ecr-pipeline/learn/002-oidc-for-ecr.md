@@ -45,7 +45,9 @@ The picture writes `trust-policy.json`. The policy names the GitHub provider as 
 }
 ```
 
-The `aud` claim checks the intended audience. The `sub` claim checks the exact GitHub owner, repository, and `main` branch. For example, if the real repo were `myteam/sample-app`, AWS would expect `repo:myteam/sample-app:ref:refs/heads/main`. A workflow from another repo or branch would fail this check. The `${...}` placeholders shown here are expanded by the shell when the README creates the JSON file; they are not literal values AWS should receive.
+The `aud` claim checks the intended audience. The `sub` claim checks the exact GitHub owner, repository, and `main` branch. For example, under GitHub's name-only subject format, a repo called `myteam/sample-app` would produce `repo:myteam/sample-app:ref:refs/heads/main`. A workflow from another repo or branch would fail this check. The `${...}` placeholders shown here are expanded by the shell when the README creates the JSON file; they are not literal values AWS should receive.
+
+**Current GitHub variation:** The example above uses GitHub's name-only `sub` format. [GitHub's AWS OIDC guide](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) says repositories created after July 15, 2026, or opted in to immutable subject claims, include numeric owner and repository IDs in `sub`, such as `repo:myteam@123/sample-app@456:ref:refs/heads/main`. An AWS trust policy using the name-only value will reject a token with the ID-bearing value. Check the actual token's `sub` before choosing the trust-policy value. A manually dispatched run from another branch also has a different `sub`.
 
 ### 4. Create the IAM role
 
