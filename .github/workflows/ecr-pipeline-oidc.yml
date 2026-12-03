@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  AWS_REGION: ap-southeast-1
+  AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: learndevopsnow
   AWS_ACCOUNT_ID: 541259832476
   IMAGE_TAG: ${{ github.sha }}
@@ -31,7 +31,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::541259832476:role/github-actions-ecr-role
-          aws-region: ap-southeast-1
+          aws-region: ${{ env.AWS_REGION }}
 
       - name: Login To Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
