@@ -67,9 +67,9 @@ jobs:
           docker buildx build \
             --platform linux/amd64 \
             --push \
-            -f Dockerfile \
+            -f week-4/day-2/ecs-github-actions/Dockerfile \
             -t ${{ steps.image.outputs.image_uri }} \
-            .
+            week-4/day-2/ecs-github-actions
 
       - name: Dummy ECS Deploy Stage
         run: |
