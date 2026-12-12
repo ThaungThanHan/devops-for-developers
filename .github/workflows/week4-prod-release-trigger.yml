@@ -18,7 +18,7 @@ permissions:
 env:
   AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: learndevopsnow
-  AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+  AWS_ACCOUNT_ID: 541259832476
   AWS_ROLE_NAME: github-actions-ecs-role
   IMAGE_TAG: ${{ github.sha }}
 
