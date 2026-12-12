@@ -12,7 +12,10 @@
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
         },
         "StringLike": {
-          "token.actions.githubusercontent.com:sub": "repo:ThaungThanHan@49096143/devops-for-developers@1457264632:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": [
+            "repo:ThaungThanHan@49096143/devops-for-developers@1457264632:ref:refs/heads/main",
+            "repo:ThaungThanHan@49096143/devops-for-developers@1457264632:ref:refs/tags/v*"
+          ]
         }
       }
     }
